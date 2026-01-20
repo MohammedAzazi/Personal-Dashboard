@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <button id="logoBtn"> </button>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#h2Nav">Weather</a></li>
+            <li><a href="#todoList">ToDo/Notes</a></li>
+        </ul>
+    </nav>
+
+
+    <header></header>
+
+
+
+    <div class="containerdiv">
+
+    <main id="mainNav">
+        <section id="introduction">
+        </section>
+
+
+<section id="weatherDisplay">
+  <h2 id="h2Nav" style="color:#e0e0e0; font-size: 50px;">Weather</h2>
+  <div class="weather-box">
+    <input type="text" id="cityInput" placeholder="Enter city name">
+    <button id="getWeather">Search</button>
+
+    <div id="currentWeather" class="hidden">
+      <h3 id="cityName">--</h3>
+      <div class="emoji" id="icon">☀️</div>
+      <p id="desc">--</p>
+      <p id="temp">-- °C</p>
+      <p id="feels">Feels like: -- °C</p>
+      <p id="humidity">Humidity: --%</p>
+    </div>
+
+    <div id="forecast" class="hidden">
+      <h4>Next 3 Days</h4>
+      <div id="forecastDays" class="forecast-grid"></div>
+    </div>
+  </div>
+</section>
+
+
+
+        <section id="flexcontainer">
+            <article id="todoContainer">
+                <input id="todoInput" type="text" placeholder="ToDo Item" />
+                <button id="addBtn">Add ToDo</button>
+                <ul id="todoList"></ul>
+            </article>
+
+
+            <article id="noteContainer">
+                <textarea id="noteInput" placeholder="Write your notes here..."></textarea>
+                <button id="saveNoteBtn">Save Note</button>
+                <div id="savedNote"></div>
+            </article>
+        </section>
+
+    </main>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

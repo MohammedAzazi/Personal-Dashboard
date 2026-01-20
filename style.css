@@ -1,0 +1,545 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+:root {
+    --background-color: #0f1419;
+    --background-hover: #202931;
+    --sections-color: #2d3748;
+    --text-color: #e0e0e0;
+    --secondary-color: #3182ce;
+    --white: #ffffff;
+    --links: #64ffda;
+
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    line-height: 1.6;
+    height: 150vh;
+    background-image: url(coding.jpg);
+    background-size: repeat;
+    
+}
+
+
+nav {
+    position: sticky;
+    top: 0;
+    background-color: var(--sections-color);
+    padding: 20px;
+    height: 100px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: 1000;
+}
+
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 70px;
+    justify-content: flex-end;
+    margin-right: 10%;
+}
+
+nav ul li {
+    display: inline;
+    transition: transform 0.2s ease;
+}
+
+nav ul li:hover {
+    transform: translateY(-5px);
+    transition: transform 0.2s ease;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 25px;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+    color: var(--text-color);
+}
+
+
+nav ul li a:hover {
+    color:var(--secondary-color);
+    text-shadow: 7px 10px 3px #000000;
+    transition: color 0.2s ease, text-shadow 0.2s ease, transform 0.2s ease;
+}
+
+nav button {
+    position:relative;
+    right: 750px;
+    background-image: url("data:image/png;base64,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");
+    background-size: cover;
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: border 0.3s ease, border-radius 0.3s ease;
+}
+
+nav button:hover {
+    border-radius: 20px;
+    border: 3px solid black;
+    transition: border 0.3s ease,border-radius 0.3s ease;
+    /* Idk why the border is glitching like that */
+}
+
+.containerdiv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+main {
+    display: flex;
+    width: 90%;
+    flex-direction: column;
+    background-color: rgba(44,62,80, 0.4);
+    margin: 40px;
+    border-radius: 10px;
+    padding: 40px 0 40px 0;
+}
+
+
+#introduction {
+    background-color: white;
+    margin: 40px 40px auto 40px;
+    border-radius: 10px;
+    background: linear-gradient(270deg, var(--secondary-color), var(--sections-color));
+    border-left: solid 20px;
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 10px rgb(88, 166, 205);
+}
+
+
+
+#introduction h1 {
+    font-size: 100px;
+    margin-left: 50px;
+    margin-top: 30px;
+    color: var(--text-color);
+    font-style: italic;
+}
+
+#introduction p {
+    font-size: 30px;
+    margin-left: 50px;
+    margin-bottom: 30px;
+    color: var(--text-color);
+}
+
+
+
+#flexcontainer {
+    padding: 50px;
+    background-color: white;
+    margin: 40px 40px 40px 40px;
+    border-radius: 10px;
+    background: radial-gradient(var(--secondary-color), var(--sections-color));
+    box-shadow: 0 4px 10px rgb(88, 166, 205);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-left: solid 20px;
+    border-color: var(--secondary-color);
+}
+
+
+
+
+
+
+#about {
+    background-color: var(--background-color);
+    padding: 325px 325px 325px 325px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgb(255, 255, 255);
+    transition: background-color 0.3s ease;
+    color: var(--text-color);
+}
+
+
+#status{
+    background-color: var(--background-color);
+    padding: 325px 325px 325px 325px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgb(255, 255, 255);
+    transition: background-color 0.3s ease;
+    color: var(--text-color);
+}
+
+
+
+
+#weatherDisplay {
+    padding: 20px;
+    background-color: red;
+    border-radius: 10px;
+    margin: 40px 40px auto 40px;
+    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    font-family: "Poppins", sans-serif;
+    border-radius: 10px;
+    background: radial-gradient(var(--secondary-color), var(--sections-color));
+    box-shadow: 0 4px 10px rgb(88, 166, 205);
+    border-left: solid 20px;
+    border-color: var(--secondary-color);
+}
+
+
+.weather-box {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 90%;    
+  max-width: 1200px; 
+  margin: 20px 0 40px 0;   
+}
+
+.weather-box input {
+  padding: 5px;
+  width: 70%;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.weather-box button {
+  padding: 5px 10px;
+  border: none;
+  background: #4aa3ff;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.weather-box button:hover {
+  background: #3385cc;
+}
+
+#currentWeather, #forecast {
+  margin-top: 15px;
+}
+
+.emoji {
+  font-size: 50px;
+}
+
+.forecast-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+
+.hidden {
+  display: none;
+}
+
+.forecast-desc {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#forecastDays {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%; /* make it full width */
+  margin-top: 15px;
+}
+
+.forecast-day {
+  background: #e0f2ff;
+  padding: 10px;
+  border-radius: 10px;
+  flex: 1; /* each day will stretch equally */
+  text-align: center;
+  overflow: hidden;
+}
+
+.forecast-day:not(:last-child) {
+  margin-right: 10px; /* small gap between days */
+}
+
+
+
+
+/* Left box: Todo list */
+#todoContainer {
+    flex: 1; /* half width */
+    background-color: var(--background-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input field */
+#todoInput {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--secondary-color);
+    background-color: var(--sections-color);
+    color: var(--text-color);
+    font-size: 16px;
+}
+
+/* Add button */
+#addBtn {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#addBtn:hover {
+    background-color: #256bb2; 
+}
+
+/* Todo items list */
+#todoList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Individual todo item */
+#todoList li {
+    background-color: var(--sections-color);
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);
+}
+
+#todoList li.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Right box */
+#status {
+    flex: 1; 
+    background-color: var(--background-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+
+
+/* Notes container - same as todo list */
+#noteContainer {
+    flex: 1; /* half of flexcontainer */
+    background-color: var(--background-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Notes textarea */
+#noteInput {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--secondary-color);
+    background-color: var(--sections-color);
+    color: var(--text-color);
+    font-size: 16px;
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Save button */
+#saveNoteBtn {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#saveNoteBtn:hover {
+    background-color: #256bb2;
+}
+
+/* Display saved note */
+#savedNote {
+    background-color: var(--sections-color);
+    padding: 10px;
+    border-radius: 10px;
+    min-height: 50px;
+    white-space: pre-wrap; /* keep line breaks */
+    color: var(--text-color);
+}
+
+
+
+
+
+
+
+
+/* Toggle width for JS max-min button */
+
+.expand {
+    width: 100%;
+    margin: 0;
+    background-color: rgba(15, 20, 25, 1);
+    border-radius: 0;
+}
+
+
+.sectionFormat {
+    background-color: rgba(15, 20, 25, 0.8) !important;
+    padding: 375px 375px 375px 375px !important;
+}
+
+
+
+
+
+
+/* Responsive Design */
+
+/* Tablet / medium screens */
+@media (max-width: 900px) {
+    /* Nav bar: stack vertically */
+    nav {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 10px;
+    }
+
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        margin: 0;
+    }
+
+    nav button {
+        position: static;
+        margin: 0 auto;
+        right: 0;
+    }
+
+    /* Intro section smaller */
+    #introduction h1 {
+        font-size: 50px;
+        margin-left: 10px;
+        margin-top: 20px;
+    }
+    #introduction p {
+        font-size: 18px;
+        margin-left: 10px;
+        margin-bottom: 20px;
+    }
+
+    /* Flexcontainer: stack boxes vertically */
+    #flexcontainer {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Boxes full width */
+    #todoContainer,
+    #noteContainer,
+    #status,
+    #weatherDisplay {
+        flex: none;
+        width: 100%;
+    }
+
+    /* Sections padding */
+    #todoContainer,
+    #noteContainer,
+    #status,
+    #about,
+    main,
+    #introduction,
+    #weatherDisplay {
+        padding: 20px !important;
+    }
+
+    /* Inputs, textarea, buttons smaller */
+    #todoContainer input,
+    #todoContainer button,
+    #noteContainer textarea,
+    #noteContainer button,
+    #about p,
+    #status p {
+        font-size: 14px;
+    }
+}
+
+/* Phones / extra small screens */
+@media (max-width: 500px) {
+    /* Intro title smaller */
+
+
+    #introduction h1 {
+        font-size: 35px;
+    }
+    #introduction p {
+        font-size: 16px;
+    }
+
+    /* Inputs and textarea full width */
+    #todoContainer input,
+    #noteContainer textarea {
+        width: 100%;
+    }
+
+    /* Weather emojis smaller */
+    .emoji {
+        font-size: 35px;
+    }
+}
